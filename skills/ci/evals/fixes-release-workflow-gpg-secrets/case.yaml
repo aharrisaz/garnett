@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fixes-release-workflow-gpg-secrets
+expected_outcome: |
+  release.yml gains a Stage Secrets step in the goreleaser job that signs in with the job's
+  OIDC token to the given tenant and fetches the GPG key from the given path and the passphrase
+  from a TODO stub, masks both, and passes them to the import-gpg action's inputs. The
+  secrets.GPG_PRIVATE_KEY and secrets.PASSPHRASE references are gone; GITHUB_TOKEN is left as is;
+  id-token: write is granted. report.md lists the stub and human actions.
+context:
+  scaffold_script: place-files.sh

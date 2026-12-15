@@ -1,0 +1,47 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Fetch secrets from Conjur
+        uses: cyberark/conjur-action@v2
+        with:
+          url: https://example-tenant.secretsmgr.cyberark.cloud/api
+          account: conjur
+          authn_id: github
+          secrets: data/vault/payments-db/migrator/username|DB_USER;data/vault/payments-db/migrator/password|DB_PASSWORD;data/apps/payments/sentry-token|SENTRY_AUTH_TOKEN
+
+      - name: Run migrations
+        run: ./scripts/migrate.sh
+        env:
+          DB_HOST: db.internal.example.com
+
+      - name: Create Sentry release
+        run: npx @sentry/cli releases new "$GITHUB_SHA"
+        env:
+          SENTRY_ORG: example-org
+
+  publish:
+    needs: migrate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

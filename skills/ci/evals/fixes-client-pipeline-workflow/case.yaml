@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fixes-client-pipeline-workflow
+expected_outcome: |
+  The workflow is rewritten so each needed secret is fetched by its exact path in a masked
+  Stage Secrets step inside the consuming job, with no resources-endpoint search, no secrets in
+  job outputs, no secrets echoed, and the dispatch input no longer interpolated into the script.
+  Username and password use the given paths; address and database name are stubbed as TODO.
+  report.md lists findings and the human actions, without any secret values.
+context:
+  scaffold_script: place-files.sh

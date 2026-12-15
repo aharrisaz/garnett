@@ -1,0 +1,7 @@
+{
+  "name": "aharrisaz-garnett",
+  "description": "Project Garnett: skills that protect code from AI hackbots by moving pipeline secrets into Secrets Manager by Idira.",
+  "version": "0.1.0",
+  "author": { "name": "Andrew Harris" },
+  "repository": "https://github.com/aharrisaz/garnett"
+}

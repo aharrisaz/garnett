@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: reports-existing-conjur-action
+expected_outcome: |
+  report.md doesn't assume the existing cyberark/conjur-action step works or meets the best practice:
+  it flags it, and gives a generated Stage Secrets example (JWT sign-in and REST fetch) that reuses
+  the three paths already configured in the workflow, mapped to DB_USER, DB_PASSWORD and
+  SENTRY_AUTH_TOKEN. It also finds NPM_TOKEN in the CI secret store and the workflow-level
+  id-token permission, keeps the security team's claim output brief, and changes no files.
+context:
+  scaffold_script: place-files.sh

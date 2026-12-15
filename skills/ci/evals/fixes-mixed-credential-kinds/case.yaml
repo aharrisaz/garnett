@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: fixes-mixed-credential-kinds
+expected_outcome: |
+  deploy.yml mixes a registry login, AWS access keys, an SSH deploy key and a Slack webhook - no
+  database. Each is recognised as its own kind. The registry password and AWS secret come from the
+  named vault accounts' password property, the webhook from its native path, the SSH key is stubbed,
+  and companion values whose property names weren't confirmed are flagged for a human. The fetch
+  uses the REST Stage Secrets step inside the consuming job, and no secrets.* reference for a
+  replaced credential remains, even in comments.
+context:
+  scaffold_script: place-files.sh

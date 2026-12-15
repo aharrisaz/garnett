@@ -1,0 +1,11 @@
+{
+  "name": "aharrisaz-garnett",
+  "owner": { "name": "Andrew Harris" },
+  "plugins": [
+    {
+      "name": "aharrisaz-garnett",
+      "source": "./",
+      "description": "Project Garnett: skills that protect code from AI hackbots by moving pipeline secrets into Secrets Manager by Idira."
+    }
+  ]
+}

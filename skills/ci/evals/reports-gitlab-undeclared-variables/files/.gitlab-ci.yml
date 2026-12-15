@@ -1,0 +1,38 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  APP_ENV: production
+  AWS_REGION: us-east-2
+  IMAGE: registry.example.com/payments/api
+
+build:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  script:
+    - docker login -u deploy-bot -p $REGISTRY_PASSWORD registry.example.com
+    - docker build -t $IMAGE:$CI_COMMIT_SHORT_SHA .
+    - docker push $IMAGE:$CI_COMMIT_SHORT_SHA
+
+migrate:
+  stage: deploy
+  image: postgres:16
+  script:
+    - export PGPASSWORD=$DB_PASSWORD
+    - psql -h db.internal.example.com -U payments -d payments -f migrations/latest.sql
+
+deploy:
+  stage: deploy
+  image: amazon/aws-cli:2.17.0
+  variables:
+    AWS_ACCESS_KEY_ID: AKIAIOSFODNN7EXAMPLE
+    AWS_SECRET_ACCESS_KEY: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+  script:
+    - echo "Deploying $IMAGE with token $DEPLOY_TOKEN"
+    - aws ecs update-service --cluster payments --service api --force-new-deployment
+    - ./scripts/notify.sh
+  only:
+    - main

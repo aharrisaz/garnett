@@ -268,3 +268,5 @@ Report what the pipeline already does well, so the team doesn't undo it. From th
 - **Third-party actions are pinned to full commit SHAs,** with a version comment.
 - **`*.tfstate` and `*.tfvars` are listed in `.gitignore`.**
 - **Provider schema marks `clientsecret` and resource `secret` as `Sensitive`,** which redacts them from CLI output. This is not enough on its own, because of BP-06.
+
+Only credit what the pipeline file itself does. Anything done inside a vendor action or plugin (BP-14), such as its sign-in, masking or fetch, is not a control that passes, even when its inputs look right: you can't see that it works. Report it under BP-14 only.
